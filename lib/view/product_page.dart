@@ -18,6 +18,7 @@ class ProductPage extends StatefulWidget {
 class _ProductPageState extends State<ProductPage> {
   final searchController = TextEditingController();
   String filter = '전체';
+  String sortOrder = '기본순';
   bool showSearch = false;
   bool deleteMode = false;
   bool isLoading = false;
@@ -168,6 +169,14 @@ class _ProductPageState extends State<ProductPage> {
       return matchesFilter && matchesQuery;
     }).toList();
 
+    if (sortOrder == '상품명순') {
+      visible.sort((a, b) => a.name.compareTo(b.name));
+    } else if (sortOrder == '가격 낮은순') {
+      visible.sort((a, b) => a.price.compareTo(b.price));
+    } else if (sortOrder == '가격 높은순') {
+      visible.sort((a, b) => b.price.compareTo(a.price));
+    }
+
     return Scaffold(
       body: AppScaffold(
         title: '상품 관리',
@@ -227,6 +236,29 @@ class _ProductPageState extends State<ProductPage> {
             labels: const ['전체', '판매 중', '준비 중', '판매 중지'],
             selected: filter,
             onChanged: (value) => setState(() => filter = value),
+          ),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text('표시 ${visible.length}개 / 전체 ${products.length}개',
+                style: Theme.of(context).textTheme.bodySmall),
+              DropdownButton<String>(
+                value: sortOrder,
+                items: const ['기본순', '상품명순', '가격 낮은순', '가격 높은순']
+                    .map((value) => DropdownMenuItem(value: value, child: Text(value)))
+                    .toList(),
+                onChanged: (value) {
+                  if (value != null) setState(() => sortOrder = value);
+                },
+              ),
+              TextButton.icon(
+                onPressed: isLoading || deleteMode ? null : _load,
+                icon: const Icon(Icons.refresh),
+                label: const Text('다시 조회'),
+              ),
+            ],
           ),
           for (final product in visible)
             deleteMode
