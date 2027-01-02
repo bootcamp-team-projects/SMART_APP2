@@ -40,3 +40,13 @@ flutter run
 ## 유의사항
 
 이 README는 저장소 구조를 바탕으로 작성되었습니다. 앱과 API의 실제 연결, 결제·배송·ML 기능의 완료 여부는 별도 테스트가 필요합니다. `smart_app`과 중복되는 코드나 역할이 있다면 README에 두 저장소의 차이를 명확히 기록하는 것이 좋습니다.
+
+## 회귀 검사 및 앱 버전
+이 버전은 세션 복원 및 만료 처리, 점주 메인 셸, 상품·농가 메뉴 흐름에 대한 기존 테스트를 포함합니다. 이전 버전은 [smart_app](https://github.com/bootcamp-team-projects/smart_app)입니다.
+
+```bash
+flutter pub get
+flutter analyze --no-fatal-infos --no-fatal-warnings
+flutter test
+```
+자동 검사는 실제 API·운영 DB 연결 또는 배포 성공을 보장하지 않습니다.
